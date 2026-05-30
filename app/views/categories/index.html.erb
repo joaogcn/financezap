@@ -1,0 +1,41 @@
+<% content_for :title, "Categorias - FinanceZap" %>
+
+<div class="page-shell two-column">
+  <div>
+    <div class="page-header">
+      <div>
+        <h1>Categorias</h1>
+        <p>Base de classificacao usada no dashboard e no webhook.</p>
+      </div>
+      <%= link_to "Dashboard", root_path, class: "button button-secondary" %>
+    </div>
+
+    <section class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @categories.each do |category| %>
+            <tr>
+              <td><%= category.name %></td>
+              <td class="row-actions">
+                <%= link_to "Editar", edit_category_path(category) %>
+                <%= button_to "Excluir", category_path(category), method: :delete, class: "button-link", form: { data: { turbo_confirm: "Excluir esta categoria?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Nova categoria</h2>
+    <%= render "shared/flash" %>
+    <%= render "form", category: @category %>
+  </section>
+</div>

@@ -1,0 +1,35 @@
+<%= form_with model: budget, class: "stack-form" do |form| %>
+  <%= render "shared/errors", record: budget %>
+
+  <div class="field-grid">
+    <div class="field">
+      <%= form.label :user_id, "Usuario" %>
+      <%= form.collection_select :user_id, @users, :id, :name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :category_id, "Categoria" %>
+      <%= form.collection_select :category_id, @categories, :id, :name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :limit_amount, "Limite" %>
+      <%= form.number_field :limit_amount, step: "0.01" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :month, "Mes" %>
+      <%= form.number_field :month, in: 1..12 %>
+    </div>
+
+    <div class="field">
+      <%= form.label :year, "Ano" %>
+      <%= form.number_field :year %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancelar", budgets_path, class: "button button-secondary" %>
+  </div>
+<% end %>

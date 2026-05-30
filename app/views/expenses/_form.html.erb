@@ -1,0 +1,45 @@
+<%= form_with model: expense, class: "stack-form" do |form| %>
+  <%= render "shared/errors", record: expense %>
+
+  <div class="field-grid">
+    <div class="field">
+      <%= form.label :user_id, "Usuario" %>
+      <%= form.collection_select :user_id, @users, :id, :name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :category_id, "Categoria" %>
+      <%= form.collection_select :category_id, @categories, :id, :name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :whats_app_group_id, "Grupo do WhatsApp" %>
+      <%= form.collection_select :whats_app_group_id, @groups, :id, :name %>
+    </div>
+
+    <div class="field">
+      <%= form.label :expense_date, "Data" %>
+      <%= form.date_field :expense_date %>
+    </div>
+
+    <div class="field field-span-2">
+      <%= form.label :description, "Descricao" %>
+      <%= form.text_field :description %>
+    </div>
+
+    <div class="field">
+      <%= form.label :value, "Valor" %>
+      <%= form.number_field :value, step: "0.01" %>
+    </div>
+
+    <div class="field field-span-3">
+      <%= form.label :raw_message, "Mensagem original" %>
+      <%= form.text_area :raw_message, rows: 4 %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancelar", expenses_path, class: "button button-secondary" %>
+  </div>
+<% end %>

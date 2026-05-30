@@ -1,0 +1,108 @@
+<% content_for :title, "FinanceZap" %>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h1>FinanceZap</h1>
+    <p><%= I18n.l(@reference_date, format: "%B de %Y").capitalize %></p>
+
+    <nav class="sidebar-nav">
+      <%= link_to "Dashboard", root_path, class: "active" %>
+      <%= link_to "Gastos", expenses_path %>
+      <%= link_to "Categorias", categories_path %>
+      <%= link_to "Limites", budgets_path %>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <%= render "shared/flash" %>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Resumo mensal</span>
+        <h2><%= @user&.name || "Usuario principal" %></h2>
+      </div>
+
+      <div class="metric-card">
+        <span>Total do mes</span>
+        <strong><%= number_to_currency(@total_spent, unit: "R$ ", separator: ",", delimiter: ".") %></strong>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Gastos por categoria</h3>
+        </div>
+
+        <% if @expenses_by_category.any? %>
+          <div class="stack-list">
+            <% @expenses_by_category.each do |category_name, total| %>
+              <div class="stack-item">
+                <span><%= category_name %></span>
+                <strong><%= number_to_currency(total, unit: "R$ ", separator: ",", delimiter: ".") %></strong>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="empty-state">Nenhum gasto registrado neste mes.</p>
+        <% end %>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Limites do mes</h3>
+        </div>
+
+        <% if @budgets.any? %>
+          <div class="stack-list">
+            <% @budgets.each do |budget| %>
+              <div class="budget-item">
+                <div class="budget-labels">
+                  <span><%= budget.category.name %></span>
+                  <strong><%= number_to_currency(budget.spent_amount, unit: "R$ ", separator: ",", delimiter: ".") %> / <%= number_to_currency(budget.limit_amount, unit: "R$ ", separator: ",", delimiter: ".") %></strong>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" style="width: <%= [budget.usage_percentage, 100].min %>%"></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="empty-state">Nenhum limite configurado para este mes.</p>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h3>Ultimos gastos</h3>
+        <%= link_to "Novo gasto", new_expense_path, class: "button" %>
+      </div>
+
+      <% if @recent_expenses.any? %>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descricao</th>
+              <th>Categoria</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_expenses.each do |expense| %>
+              <tr>
+                <td><%= l(expense.expense_date) %></td>
+                <td><%= expense.description %></td>
+                <td><%= expense.category.name %></td>
+                <td><%= number_to_currency(expense.value, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="empty-state">Os gastos apareceram aqui assim que forem cadastrados.</p>
+      <% end %>
+    </section>
+  </main>
+</div>

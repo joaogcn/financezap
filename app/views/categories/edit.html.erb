@@ -1,0 +1,15 @@
+<% content_for :title, "Editar categoria - FinanceZap" %>
+
+<div class="page-shell">
+  <div class="page-header">
+    <div>
+      <h1>Editar categoria</h1>
+      <p>Atualize o nome conforme sua estrategia de classificacao.</p>
+    </div>
+    <%= link_to "Voltar", categories_path, class: "button button-secondary" %>
+  </div>
+
+  <section class="panel narrow-panel">
+    <%= render "form", category: @category %>
+  </section>
+</div>

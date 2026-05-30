@@ -1,0 +1,13 @@
+<%= form_with model: category, class: "stack-form" do |form| %>
+  <%= render "shared/errors", record: category %>
+
+  <div class="field">
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit class: "button" %>
+    <%= link_to "Cancelar", categories_path, class: "button button-secondary" %>
+  </div>
+<% end %>

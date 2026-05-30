@@ -1,0 +1,15 @@
+<% content_for :title, "Editar gasto - FinanceZap" %>
+
+<div class="page-shell">
+  <div class="page-header">
+    <div>
+      <h1>Editar gasto</h1>
+      <p>Ajuste descricao, categoria, valor ou data.</p>
+    </div>
+    <%= link_to "Voltar", expenses_path, class: "button button-secondary" %>
+  </div>
+
+  <section class="panel">
+    <%= render "form", expense: @expense %>
+  </section>
+</div>

@@ -1,0 +1,15 @@
+<% content_for :title, "Editar limite - FinanceZap" %>
+
+<div class="page-shell">
+  <div class="page-header">
+    <div>
+      <h1>Editar limite</h1>
+      <p>Ajuste categoria, valor e periodo do orçamento.</p>
+    </div>
+    <%= link_to "Voltar", budgets_path, class: "button button-secondary" %>
+  </div>
+
+  <section class="panel narrow-panel">
+    <%= render "form", budget: @budget %>
+  </section>
+</div>

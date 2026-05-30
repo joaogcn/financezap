@@ -1,0 +1,47 @@
+<% content_for :title, "Limites - FinanceZap" %>
+
+<div class="page-shell two-column">
+  <div>
+    <div class="page-header">
+      <div>
+        <h1>Limites</h1>
+        <p>Controle mensal por categoria para alimentar alertas futuros.</p>
+      </div>
+      <%= link_to "Dashboard", root_path, class: "button button-secondary" %>
+    </div>
+
+    <section class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Categoria</th>
+            <th>Periodo</th>
+            <th>Limite</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @budgets.each do |budget| %>
+            <tr>
+              <td><%= budget.user.name %></td>
+              <td><%= budget.category.name %></td>
+              <td><%= format("%02d/%d", budget.month, budget.year) %></td>
+              <td><%= number_to_currency(budget.limit_amount, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+              <td class="row-actions">
+                <%= link_to "Editar", edit_budget_path(budget) %>
+                <%= button_to "Excluir", budget_path(budget), method: :delete, class: "button-link", form: { data: { turbo_confirm: "Excluir este limite?" } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Novo limite</h2>
+    <%= render "shared/flash" %>
+    <%= render "form", budget: @budget %>
+  </section>
+</div>
